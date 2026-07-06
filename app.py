@@ -516,10 +516,19 @@ def get_llm(api_key: str, model: str, temperature: float = 0.3, max_tokens: int 
     """Build (and cache) the Groq chat model client. Cached as a *resource*
     since it's a network client, not serializable data — recreating it on
     every rerun would be wasteful."""
-    kwargs = {}
+    
+    llm_params = {
+        "model": model,
+        "api_key": api_key, 
+        "temperature": temperature,
+        "max_tokens": max_tokens
+    }
+    
+    # reasoning_effort is now a top-level param for gpt-oss models
     if "gpt-oss" in model:
-        kwargs["reasoning_effort"] = "medium"
-    return ChatGroq(model=model, api_key=api_key, temperature=temperature, max_tokens=max_tokens, model_kwargs=kwargs)
+        llm_params["reasoning_effort"] = "medium"
+    
+    return ChatGroq(**llm_params)
 
 
 @st.cache_data(show_spinner=False)
