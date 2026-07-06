@@ -8,6 +8,8 @@ quality score benchmarked against defined engineering standards, and a set of
 AI developer tools — all exportable as clean, branded PDF reports.
 
 ---
+#▶️ Live Demo App 👇
+https://brutalai-fv7gibybcte8hs6794tmi6.streamlit.app/
 
 ## ✨ Features
 
